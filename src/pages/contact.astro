@@ -3,9 +3,14 @@ import Base from "../layouts/Base.astro";
 
 const links = [
   {
+    label: "hello@ingcreators.com",
+    href: "mailto:hello@ingcreators.com",
+    note: "Email us directly — questions, privacy requests, partnerships, anything.",
+  },
+  {
     label: "GitHub organization",
     href: "https://github.com/ingcreators",
-    note: "All our repositories — issues and discussions are the fastest way to reach us.",
+    note: "All our repositories — issues and discussions are the fastest way to reach us about a specific product.",
   },
   {
     label: "Annot",
@@ -37,8 +42,9 @@ const links = [
   <div class="container page page-narrow">
     <h1>Contact</h1>
     <p class="lede">
-      The best way to reach us is on GitHub — open an issue or a discussion on
-      the relevant repository.
+      Email us
+      at <a href="mailto:hello@ingcreators.com">hello@ingcreators.com</a>, or
+      open an issue on the relevant GitHub repository.
     </p>
 
     <ul class="contact-list">
