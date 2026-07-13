@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Organization-level privacy policy. This URL is what we hand to
+// marketplace listings and OAuth consent screens that require a
+// "privacy policy URL". Product-specific policies (e.g.
+// annot.work/privacy) take precedence for their own products.
+const updated = "2026-07-13";
+---
+
+<Base
+  title="Privacy policy — ingcreators"
+  description="What ingcreators.com and ingcreators products store about you, how we use it, and who to contact."
+>
+  <div class="container page page-narrow">
+    <h1>Privacy policy</h1>
+    <p class="lede">Last updated: {updated}</p>
+
+    <section>
+      <h2>1. Who we are</h2>
+      <p>
+        <strong>ingcreators</strong> builds developer and learning
+        tools: <a href="https://annot.work/">Annot</a>,{" "}
+        <a href="https://ingcreators.com/tesseraql/">TesseraQL</a>,{" "}
+        <a href="https://ingcreators.com/hypermedia-components/"
+          >Hypermedia Components</a
+        >, and <a href="https://biolearn.ai/">BioLearn</a>. Our source code
+        lives
+        at <a href="https://github.com/ingcreators">github.com/ingcreators</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Scope</h2>
+      <p>
+        This policy covers the website <code>ingcreators.com</code> and acts
+        as the organization-level policy for ingcreators products and
+        integrations — for example when a marketplace listing or an OAuth
+        consent screen links here. Where a product publishes its own privacy
+        policy (such
+        as <a href="https://annot.work/privacy">annot.work/privacy</a>), that
+        policy takes precedence for that product.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. What this website collects</h2>
+      <p>Nothing, by design:</p>
+      <ul>
+        <li><strong>No cookies.</strong> This site sets no cookies at all.</li>
+        <li>
+          <strong>No analytics or trackers.</strong> No Google Analytics, no
+          Meta Pixel, no fingerprinting scripts.
+        </li>
+        <li>
+          <strong>No third-party requests.</strong> Fonts and all other
+          assets are served from our own origin.
+        </li>
+        <li>
+          <strong>Hosting logs.</strong> The site is served by Cloudflare,
+          which retains standard request logs (IP address, user agent, URL)
+          per its own retention policy — typically a few days. We do not
+          forward these logs to long-term storage.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. What our products and integrations handle</h2>
+      <p>
+        When you install one of our apps or connect an integration via OAuth,
+        the following principles apply across all ingcreators products:
+      </p>
+      <ul>
+        <li>
+          <strong>Minimal scopes.</strong> We request only the OAuth scopes
+          the feature needs, and we use granted access only to provide that
+          feature.
+        </li>
+        <li>
+          <strong>No selling of data.</strong> We do not sell your data,
+          content, or usage patterns to anyone.
+        </li>
+        <li>
+          <strong>No AI training.</strong> We do not train AI models on your
+          stored content.
+        </li>
+        <li>
+          <strong>No default telemetry.</strong> Our tools do not send usage
+          analytics to us unless you explicitly opt in.
+        </li>
+        <li>
+          <strong>Revocability.</strong> You can revoke an integration's
+          access at any time from the provider's settings (e.g. GitHub or
+          Google account settings); we honor revocation immediately.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Sub-processors</h2>
+      <p>
+        Our products run on <strong>Cloudflare</strong> (Workers, R2, D1, KV).
+        Where you choose an integration backed
+        by <strong>GitHub</strong> or <strong>Google</strong>, those providers
+        process the data covered by the access you grant. Their terms apply to
+        the data they handle on our behalf.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Your rights (GDPR / APPI)</h2>
+      <p>
+        You may request access to, correction of, or deletion of personal
+        data we hold about you, and you may object to or request portability
+        of that data. Contact us via the channels below; we respond within 30
+        days.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Changes to this policy</h2>
+      <p>
+        We update the <em>Last updated</em> date at the top when this policy
+        changes. Material changes — a new sub-processor, a new category of
+        data collected, or a change in retention — are announced in the
+        affected product's release notes before they take effect.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Contact</h2>
+      <p>
+        Questions, deletion requests, or GDPR/APPI-related requests: open an
+        issue on the relevant repository
+        at <a href="https://github.com/ingcreators">github.com/ingcreators</a>.
+        For Annot-specific matters you can also
+        reach <a href="mailto:hello@annot.work">hello@annot.work</a>.
+      </p>
+    </section>
+  </div>
+</Base>
