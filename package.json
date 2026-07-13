@@ -1,0 +1,27 @@
+{
+  "name": "ingcreators.com",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Astro landing site for ingcreators.com — the creators network. Parent brand site for Annot, TesseraQL, Hypermedia Components, and BioLearn.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ingcreators/ingcreators.com.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "cf:deploy": "wrangler deploy",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.0.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.107.0"
+  }
+}

@@ -1,0 +1,41 @@
+/**
+ * Cloudflare Workers Static Assets config for the ingcreators.com
+ * landing site.
+ *
+ * No Worker script — just the Astro static build from `dist/`
+ * behind Cloudflare's asset server.
+ *
+ * URL layout on the ingcreators.com zone:
+ *
+ *   ingcreators.com/                        → THIS worker (landing:
+ *                                             /, /about, /contact, …)
+ *   ingcreators.com/tesseraql/*             → tesseraql-docs
+ *                                             (ingcreators/tesseraql)
+ *   ingcreators.com/hypermedia-components/* → hypermedia-components docs
+ *                                             (ingcreators/hypermedia-components)
+ *
+ * Cloudflare resolves overlapping routes by longest-prefix match, so
+ * the catch-all `ingcreators.com/*` defined here only fires for paths
+ * NOT covered by the more-specific bindings above (same pattern as
+ * annot-marketing on annot.work).
+ *
+ * `not_found_handling: "404-page"` — Astro emits per-route static
+ * HTML plus dist/404.html; falling through to a SPA index would be
+ * wrong here.
+ */
+{
+  "name": "ingcreators-landing",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "ingcreators.com/*",
+      "zone_name": "ingcreators.com"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

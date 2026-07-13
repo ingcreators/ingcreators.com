@@ -1,0 +1,118 @@
+---
+import Base from "../layouts/Base.astro";
+import IconMark from "../components/IconMark.astro";
+---
+
+<Base
+  title="About — ingcreators"
+  description="The story behind ingcreators: every creator stands in the middle place — behind them, people who follow their path; ahead of them, people they look up to."
+>
+  <div class="container page page-narrow">
+    <h1>The middle place</h1>
+    <p class="lede">Why ingcreators exists, and what the mark means.</p>
+
+    <section>
+      <p>
+        Every creator stands in the middle place: behind them, people who
+        follow their path; ahead of them, people they look up to. You are
+        simultaneously someone's follower and someone's leader — and that
+        middle is where the interesting work happens.
+      </p>
+      <p>
+        ingcreators is a network for creators who live there. The message is
+        not "you are connected to the network" but <strong
+          >you <em>are</em> the connection</strong
+        > — you bridge the one behind and the one ahead.
+      </p>
+    </section>
+
+    <section>
+      <h2>The mark</h2>
+      <div class="mark-figure">
+        <IconMark size={160} />
+      </div>
+      <p>The mark encodes the narrative directly:</p>
+      <ul class="mark-legend">
+        <li>
+          <span class="swatch swatch-blue"></span>
+          <strong style="color: var(--blue);">Blue</strong> —
+          the <code>i</code>: you, the creator, the individual. The apex dot,
+          the stem, and the arc are all drawn in your color.
+        </li>
+        <li>
+          <span class="swatch swatch-green"></span>
+          <strong style="color: var(--green);">Green</strong> — the follower:
+          lower-left, behind, still following your steps.
+        </li>
+        <li>
+          <span class="swatch swatch-purple"></span>
+          <strong style="color: var(--purple);">Purple</strong> — the pioneer:
+          upper-right, ahead, someone you look up to.
+        </li>
+      </ul>
+      <p>
+        The blue arc physically connects follower and pioneer in the color
+        of <code>i</code>. Left is always green, right is always purple, and blue
+        always bridges them — the same grammar every product mark in the
+        family follows.
+      </p>
+    </section>
+
+    <section>
+      <h2>What we make</h2>
+      <p>
+        The products share one thread: keep the source of truth close to the
+        people who make things. Docs that live in your tests
+        (<a href="https://annot.work/">Annot</a>), business apps where the SQL
+        you wrote is the SQL that runs
+        (<a href="https://ingcreators.com/tesseraql/">TesseraQL</a>), UI where
+        the markup is the wire contract
+        (<a href="https://ingcreators.com/hypermedia-components/"
+          >Hypermedia Components</a
+        >), and a path from textbook to primary literature
+        (<a href="https://biolearn.ai/">BioLearn</a>).
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .mark-figure {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0 32px;
+  }
+  .mark-legend {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--muted);
+  }
+  .mark-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .mark-legend li > :first-child {
+    flex-shrink: 0;
+  }
+  .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translateY(1px);
+  }
+  .swatch-blue {
+    background: var(--blue);
+  }
+  .swatch-green {
+    background: var(--green);
+  }
+  .swatch-purple {
+    background: var(--purple);
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+interface Props {
+  name: string;
+  tagline: string;
+  description: string;
+  url: string;
+  repo: string;
+}
+
+const { name, tagline, description, url, repo } = Astro.props;
+---
+
+<article class="product-card">
+  <h3><a href={url}>{name}</a></h3>
+  <p class="product-tagline">{tagline}</p>
+  <p class="product-description">{description}</p>
+  <div class="product-links">
+    <a class="product-visit" href={url}>Visit site →</a>
+    <a class="product-repo" href={`https://github.com/${repo}`}>GitHub</a>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    background: var(--ink-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .product-card:hover {
+    border-color: var(--border-strong);
+  }
+  .product-card h3 a {
+    text-decoration: none;
+  }
+  .product-card h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+  }
+  .product-tagline {
+    color: var(--blue);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .product-description {
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex-grow: 1;
+  }
+  .product-links {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+  .product-visit {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .product-visit:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+  }
+  .product-repo {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .product-repo:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+  }
+</style>

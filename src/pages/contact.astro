@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/Base.astro";
+
+const links = [
+  {
+    label: "GitHub organization",
+    href: "https://github.com/ingcreators",
+    note: "All our repositories — issues and discussions are the fastest way to reach us.",
+  },
+  {
+    label: "Annot",
+    href: "https://annot.work/",
+    note: "Living product docs from your Playwright tests.",
+  },
+  {
+    label: "TesseraQL",
+    href: "https://ingcreators.com/tesseraql/",
+    note: "Business applications without a front-end build pipeline.",
+  },
+  {
+    label: "Hypermedia Components",
+    href: "https://ingcreators.com/hypermedia-components/",
+    note: "Semantic HTML components and htmx recipes.",
+  },
+  {
+    label: "BioLearn",
+    href: "https://biolearn.ai/",
+    note: "Learn to read life-science papers, in Japanese.",
+  },
+];
+---
+
+<Base
+  title="Contact — ingcreators"
+  description="How to reach ingcreators: GitHub organization and product sites."
+>
+  <div class="container page page-narrow">
+    <h1>Contact</h1>
+    <p class="lede">
+      The best way to reach us is on GitHub — open an issue or a discussion on
+      the relevant repository.
+    </p>
+
+    <ul class="contact-list">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+            <p>{l.note}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .contact-list li {
+    padding: 20px 24px;
+    background: var(--ink-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .contact-list li:hover {
+    border-color: var(--border-strong);
+  }
+  .contact-list a {
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .contact-list a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+  }
+  .contact-list p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+</style>

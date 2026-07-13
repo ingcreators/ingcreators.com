@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="404 — ingcreators"
+  description="This page could not be found."
+>
+  <div class="container page notfound">
+    <p class="notfound-code">404</p>
+    <h1>This path isn't bridged yet.</h1>
+    <p class="lede">
+      The page you're looking for doesn't exist. Head back to
+      the <a href="/">home page</a> or browse
+      the <a href="/#products">products</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    text-align: center;
+    padding-top: 96px;
+    padding-bottom: 128px;
+  }
+  .notfound-code {
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+  }
+</style>

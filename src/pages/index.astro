@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+
+const products = [
+  {
+    name: "Annot",
+    tagline: "Living product docs from your Playwright tests",
+    description:
+      "A screenshot annotation toolkit that turns the tour code you already maintain in Playwright into always-current user docs and Excel specs — with an SVG annotation engine, drift detection in CI, and MCP tools for AI agents.",
+    url: "https://annot.work/",
+    repo: "ingcreators/annot",
+  },
+  {
+    name: "TesseraQL",
+    tagline: "Business applications without a front-end build pipeline",
+    description:
+      "YAML routes, 2-way SQL, and server-rendered HTML on Apache Camel. Every query is a runnable SQL file, the UI is Thymeleaf + htmx, and health checks, metrics, audit logs, and SSO come built in.",
+    url: "https://ingcreators.com/tesseraql/",
+    repo: "ingcreators/tesseraql",
+  },
+  {
+    name: "Hypermedia Components",
+    tagline: "The markup is the wire contract",
+    description:
+      "Semantic HTML components and htmx recipes — 64 components and 25 recipes, all with live demos. Built on native elements in the light DOM, themeable via DTCG tokens, zero runtime dependencies.",
+    url: "https://ingcreators.com/hypermedia-components/",
+    repo: "ingcreators/hypermedia-components",
+  },
+  {
+    name: "BioLearn",
+    tagline: "Learn to read life-science papers — in Japanese",
+    description:
+      "A structured Japanese-language learning platform for molecular biology, cell biology, genomics, and bioinformatics: guided learning paths from the basics up to reading Figures, Methods, and Results on your own.",
+    url: "https://biolearn.ai/",
+    repo: "ingcreators/biolearn-ai",
+  },
+];
+---
+
+<Base
+  title="ingcreators — you are the bridge"
+  description="ingcreators is a network for creators who are simultaneously someone's follower and someone's leader. We build Annot, TesseraQL, Hypermedia Components, and BioLearn."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>You are<br />the bridge.</h1>
+        <p class="hero-lede">
+          ingcreators is a network for creators who are simultaneously
+          someone's <span class="hero-follower">follower</span> and
+          someone's <span class="hero-pioneer">leader</span>. We build tools
+          that connect the one behind and the one ahead.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#products">Explore products</a>
+          <a class="button button-ghost" href="https://github.com/ingcreators"
+            >ingcreators on GitHub</a
+          >
+        </div>
+      </div>
+      <!-- The mark, enlarged: green (follower) lower-left, purple
+           (pioneer) upper-right, connected by the blue arc of "i". -->
+      <svg
+        class="hero-mark"
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M11 34 Q22 26 36 28"
+          stroke="#7c9cff"
+          stroke-width="0.75"
+          fill="none"
+          stroke-linecap="round"></path>
+        <circle cx="24" cy="11" r="4.5" fill="#7c9cff"></circle>
+        <path
+          d="M24 19 L24.77 30"
+          stroke="#7c9cff"
+          stroke-width="4"
+          stroke-linecap="round"></path>
+        <circle cx="11" cy="34" r="3" fill="#7ef0c5"></circle>
+        <circle cx="36" cy="28" r="3" fill="#b391ff"></circle>
+      </svg>
+    </div>
+    <div class="container">
+      <div class="bridge-bar"></div>
+    </div>
+  </section>
+
+  <section id="products" class="products">
+    <div class="container">
+      <h2>What we're building</h2>
+      <p class="products-lede">
+        Four products, one thread: keep the source of truth close to the
+        people who make things.
+      </p>
+      <div class="product-grid">
+        {products.map((p) => <ProductCard {...p} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 88px 0 64px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 320px);
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 64px;
+  }
+  .hero-lede {
+    color: var(--muted);
+    font-size: 1.2rem;
+    max-width: 34em;
+    margin-top: 24px;
+  }
+  .hero-follower {
+    color: var(--green);
+    font-weight: 500;
+  }
+  .hero-pioneer {
+    color: var(--purple);
+    font-weight: 500;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .hero-mark {
+    width: 100%;
+    max-width: 320px;
+    justify-self: end;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      padding-top: 56px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-mark {
+      max-width: 180px;
+      justify-self: center;
+      order: -1;
+    }
+  }
+
+  .products {
+    padding: 72px 0 96px;
+  }
+  .products-lede {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-top: 12px;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+  @media (max-width: 760px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

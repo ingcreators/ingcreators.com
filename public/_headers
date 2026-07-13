@@ -1,0 +1,17 @@
+# Cloudflare Workers Static Assets headers.
+# Astro copies this file into the build root (dist/_headers).
+
+# Fingerprinted build assets — safe to cache forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Self-hosted fonts are content-addressed by us and change ~never.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Everything else: revalidate HTML, baseline security headers.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

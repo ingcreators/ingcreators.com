@@ -1,0 +1,41 @@
+---
+/**
+ * The ingcreators orbit mark, inlined from `public/brand/ingcreators-icon.svg`.
+ *
+ * The canonical icon draws a #0f1730 container rect; this site's page
+ * background IS that navy, so the container is omitted and the orbit
+ * floats directly on the page. Geometry and colors are byte-identical
+ * to the canonical mark — edit the brand SVGs first, then mirror here.
+ */
+interface Props {
+  size?: number;
+  /** Draw the 48×48 rounded container (for use on raised surfaces). */
+  container?: boolean;
+}
+const { size = 32, container = false } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  aria-hidden="true"
+>
+  {container && <rect width="48" height="48" rx="10" fill="#0f1730" />}
+  <path
+    d="M11 34 Q22 26 36 28"
+    stroke="#7c9cff"
+    stroke-width="1"
+    fill="none"
+    stroke-linecap="round"></path>
+  <circle cx="24" cy="11" r="4.5" fill="#7c9cff"></circle>
+  <path
+    d="M24 19 L24.77 30"
+    stroke="#7c9cff"
+    stroke-width="4"
+    stroke-linecap="round"></path>
+  <circle cx="11" cy="34" r="3" fill="#7ef0c5"></circle>
+  <circle cx="36" cy="28" r="3" fill="#b391ff"></circle>
+</svg>
